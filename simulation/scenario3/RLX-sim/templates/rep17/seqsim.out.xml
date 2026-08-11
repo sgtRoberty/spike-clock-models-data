@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><beast beautitemplate='Standard' beautistatus='' namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.evolution.likelihoodbeast.base.evolution.alignment:beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evolution.tree.coalescent:beast.pkgmgmt:beast.base.core:beast.base.inference.util:beast.evolution.nuc:beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood" required="" version="2.7">
+
+
+<map name="Beta">beast.base.inference.distribution.Beta</map>
+<map name="Exponential">beast.base.inference.distribution.Exponential</map>
+<map name="InverseGamma">beast.base.inference.distribution.InverseGamma</map>
+<map name="LogNormal">beast.base.inference.distribution.LogNormalDistributionModel</map>
+<map name="Gamma">beast.base.inference.distribution.Gamma</map>
+<map name="Uniform">beast.base.inference.distribution.Uniform</map>
+<map name="prior">beast.base.inference.distribution.Prior</map>
+<map name="LaplaceDistribution">beast.base.inference.distribution.LaplaceDistribution</map>
+<map name="OneOnX">beast.base.inference.distribution.OneOnX</map>
+<map name="Normal">beast.base.inference.distribution.Normal</map>
+<map name="taxon">beast.base.evolution.alignment.Taxon</map>
+<map name="taxonset">beast.base.evolution.alignment.TaxonSet</map>
+<map name="Dirichlet" >beast.base.inference.distribution.Dirichlet</map>
+
+
+<parameter id="branchRates" spec="beast.base.inference.parameter.RealParameter">0.908658336800135 1.18147348482879 0.823099557946205 1.03089672637386 1.23883765387927 0.885248121746202 1.26569436819874 0.792533377145504 1.01921204289818 0.725397899606894 1.22335568040111 1.07952299845272 1.04514306450801 0.863703525132141 1.08396623586686 1.29524675289688 0.8135590858667 0.812704304047013 1.03358283360016 0.901373396927354 0.801271067195719 0.632801486924835 0.608960784887483 1.04013461664917 1.08422110408148 0.912606562245249 0.905128453360536 0.9285744315754 0.807369099475668 1.11188205411807 1.01726282102747 0.777660058619974 1.17804702746554 1.27581141664305 0.913878838800384 0.858645432330818 1.33844790047853 1.30844383715804 0.902144534934626 0.643324338239081 0.961772314067819 0.765749188768004 0.809848497988984 0.907346876758898 0.816694687721571 1.09705763144709 1.12642952269419 1.00564141391464 0.96940621586987 1.41316005118803 0.728452671138547 1.17218568192356 0.784404704355694 1.30444148994736 1.28182932272122 0.958838006433601 1.08685378640832 1.06841108798078 0.662620550452719 1.2245967481371 1.09979563064185 1.08745778653405 1.00377546266175 0.782119514196693 1.09580875174929 0.915945888887161 1.27948278659228 0.87631876195605 1.12287733802551 0.930231495654551 0.996946091626463</parameter>
+<parameter id="spikes" spec="beast.base.inference.parameter.RealParameter">0 0 0 0 0 0 3.17897934226773 0.15813510040505 0.162230295031514 1.16354842814442 0.939252936913899 1.57997148552969 0 4.94859274166661 1.61668024248269 0.930772430697457 0.619955206293879 0.840756943344973 0.28312035502446 3.82870959682552 0.815011446621058 1.02934021548994 0 2.4013486004194 0 2.80239707604614 2.69956040686923 0.504853939132402 1.04752026121431 2.39185567436711 1.08354463688223 1.02751786759487 1.22262896740041 0.526448664622323 0.843961144538719 1.59281752585196 1.39730477645027 0.691400414670302 0.869350918660306 1.17431029022551 2.51100217390655 2.86205949349297 8.23833567276219 2.28163650139218 4.1843979548705 1.93867479426408 1.78238829303639 0.720023211954146 0.598793451706841 1.94133773838806 0.621879179512181 0 0 0.616827417185745 2.35971058762922 1.26252273424438 2.55279917230301 2.58838423498812 3.12198827302441 1.48855180961131 0.300317233387969 0.790764604799482 1.09787087062799 1.59902619681986 1.44537930730984 0.368798111430182 0 0.424652993998785 1.29296673118168 1.20069180296319 0</parameter>
+<!-- <parameter id="nstubsPerBranch" spec="beast.base.inference.parameter.IntegerParameter">0</parameter> -->
+
+
+<data id="simulatedData" spec='beastfx.app.seqgen.SimulatedAlignment' sequencelength="2500" outputFileName="simulatedSeqs.xml" dataType="nucleotide">
+
+	<!-- Parse simulated tree -->
+	<tree id="simulatedTree" spec='beast.base.evolution.tree.TreeParser' newick="(((((rhoSample_t42_2[&amp;nstubs.branch=0.0,branchRates=1.3198268635629598,spikes=0.0000000000000000,expected.nstubs.branch=0.1122983341997544]:0.6690785657001784,psiSample_t42_1[&amp;nstubs.branch=0.0,branchRates=1.0141441493622230,spikes=0.0000000000000000,expected.nstubs.branch=0.0000000000000000]:0.0000000000000000)[&amp;nstubs.branch=0.0,branchRates=0.8863669253466417,spikes=0.2520483323638643,expected.nstubs.branch=0.0193335660936188]:0.0636077132425449,(rhoSample_t59_1[&amp;nstubs.branch=0.0,branchRates=0.8038435431248226,spikes=1.0084796114476997,expected.nstubs.branch=0.1072579352358185]:0.6518490475175238,(rhoSample_t57_1[&amp;nstubs.branch=0.0,branchRates=0.8558686309135052,spikes=2.3132648476331226,expected.nstubs.branch=0.0424299581078420]:0.3900222950055487,rhoSample_t24_1[&amp;nstubs.branch=0.0,branchRates=1.4556421872856653,spikes=0.4574067907101091,expected.nstubs.branch=0.0424299581078420]:0.3900222950055487)[&amp;nstubs.branch=0.0,branchRates=1.3794691440130147,spikes=0.7897141183700987,expected.nstubs.branch=0.0648279771279766]:0.2618267525119751)[&amp;nstubs.branch=0.0,branchRates=0.9907128305045988,spikes=1.3547713457231230,expected.nstubs.branch=0.0243739650575549]:0.0808372314251994)[&amp;nstubs.branch=0.0,branchRates=0.9861483787366193,spikes=1.3355126828051191,expected.nstubs.branch=0.4826218098848065]:1.1500658517050413,rhoSample_t47_1[&amp;nstubs.branch=1.0,branchRates=0.8752844801762878,spikes=1.8443292376496017,expected.nstubs.branch=0.6142537101781799]:1.8827521306477646)[&amp;nstubs.branch=0.0,branchRates=0.9259350610046672,spikes=1.8547855571339207,expected.nstubs.branch=0.5225225138655275]:0.9952179114819852,(rhoSample_t54_1[&amp;nstubs.branch=0.0,branchRates=0.9160894172123353,spikes=0.8467639334297777,expected.nstubs.branch=0.0209066454896629]:0.2669640669018281,rhoSample_t45_1[&amp;nstubs.branch=0.0,branchRates=0.7052105821528887,spikes=1.3245394320266384,expected.nstubs.branch=0.0209066454896629]:0.2669640669018281)[&amp;nstubs.branch=0.0,branchRates=1.2315206016449243,spikes=0.4891936463259759,expected.nstubs.branch=1.1158695785540442]:2.6110059752279220)[&amp;nstubs.branch=2.0,branchRates=0.9044106000144783,spikes=3.1117554126483631,expected.nstubs.branch=1.7780777595013928]:3.0881382009229501,((((rhoSample_t3_1[&amp;nstubs.branch=1.0,branchRates=1.1376797329062505,spikes=1.2028142153134098,expected.nstubs.branch=0.5907051369304595]:1.8347753711712615,rhoSample_t13_1[&amp;nstubs.branch=1.0,branchRates=1.3898083416907205,spikes=0.6280412648684393,expected.nstubs.branch=0.5907051369304595]:1.8347753711712615)[&amp;nstubs.branch=1.0,branchRates=0.7701652378932909,spikes=1.8254336109765870,expected.nstubs.branch=0.6485745142497801]:1.2288582418048553,(rhoSample_t23_1[&amp;nstubs.branch=0.0,branchRates=0.8540943922088964,spikes=1.3211478578047902,expected.nstubs.branch=0.0330629085988631]:0.3408929329907004,rhoSample_t8_1[&amp;nstubs.branch=0.0,branchRates=0.8313175064402415,spikes=1.5477135154885668,expected.nstubs.branch=0.0330629085988631]:0.3408929329907004)[&amp;nstubs.branch=4.0,branchRates=0.9439737360004513,spikes=4.1639990441401267,expected.nstubs.branch=1.2062167425813766]:2.7227406799854164)[&amp;nstubs.branch=1.0,branchRates=1.0363870706437426,spikes=1.9506770454350608,expected.nstubs.branch=1.1001907554166066]:1.9202305747954864,(((((rhoSample_t50_1[&amp;nstubs.branch=0.0,branchRates=0.5760734672464393,spikes=0.4217303355505473,expected.nstubs.branch=0.0166870530877488]:0.2370032274015168,rhoSample_t35_1[&amp;nstubs.branch=0.0,branchRates=1.1282881631213670,spikes=0.3182104606061512,expected.nstubs.branch=0.0166870530877488]:0.2370032274015168)[&amp;nstubs.branch=0.0,branchRates=0.5312763627129440,spikes=0.9389200087259377,expected.nstubs.branch=0.4127366685802400]:1.2558777223464777,((rhoSample_t58_1[&amp;nstubs.branch=0.0,branchRates=0.8785125201914625,spikes=1.1067174003282318,expected.nstubs.branch=0.0364718861478590]:0.3593821663038871,rhoSample_t9_1[&amp;nstubs.branch=0.0,branchRates=0.8691619651537491,spikes=0.2411619720050120,expected.nstubs.branch=0.0364718861478590]:0.3593821663038871)[&amp;nstubs.branch=0.0,branchRates=0.7988202975931674,spikes=1.0755411136176438,expected.nstubs.branch=0.3439062976132042]:1.0234805567121437,(rhoSample_t26_2[&amp;nstubs.branch=0.0,branchRates=0.6352453985768328,spikes=0.0000000000000000,expected.nstubs.branch=0.3624997454507662]:1.3418273862222723,psiSample_t26_1[&amp;nstubs.branch=0.0,branchRates=1.2270545739819290,spikes=0.0000000000000000,expected.nstubs.branch=0.0000000000000000]:0.0000000000000000)[&amp;nstubs.branch=0.0,branchRates=0.9533769336624573,spikes=0.6722190729840883,expected.nstubs.branch=0.0178784383102972]:0.0410353367937581)[&amp;nstubs.branch=0.0,branchRates=1.1687513212067693,spikes=1.0026332640960947,expected.nstubs.branch=0.0490455379069256]:0.1100182267319636)[&amp;nstubs.branch=0.0,branchRates=0.9202160589005342,spikes=0.7918396691150772,expected.nstubs.branch=0.0971628817165363]:0.2090207226412926,(rhoSample_t49_1[&amp;nstubs.branch=0.0,branchRates=0.9414348904426783,spikes=0.2908370267398389,expected.nstubs.branch=0.2703705971473577]:1.1202581336777853,(((rhoSample_t20_1[&amp;nstubs.branch=0.0,branchRates=1.0679538299091633,spikes=0.3446919782980613,expected.nstubs.branch=0.0145876824548129]:0.2208316171884539,rhoSample_t31_1[&amp;nstubs.branch=0.0,branchRates=1.2284762040055373,spikes=1.0959162882205253,expected.nstubs.branch=0.0145876824548129]:0.2208316171884539)[&amp;nstubs.branch=0.0,branchRates=0.7423396331222254,spikes=0.0000000000000000,expected.nstubs.branch=0.0655085651364757]:0.3322608017374689,psiSample_t118_1[&amp;nstubs.branch=0.0,branchRates=1.4564805390826558,spikes=0.0000000000000000,expected.nstubs.branch=0.0000000000000000]:0.0000000000000000)[&amp;nstubs.branch=0.0,branchRates=0.9704682837446497,spikes=0.0000000000000000,expected.nstubs.branch=0.1036565545912539]:0.3363583385256216,psiSample_t115_1[&amp;nstubs.branch=0.0,branchRates=0.8889929705663080,spikes=0.0000000000000000,expected.nstubs.branch=0.0000000000000000]:0.0000000000000000)[&amp;nstubs.branch=0.0,branchRates=1.0265744478495440,spikes=2.9724359209926723,expected.nstubs.branch=0.0866177949648151]:0.2308073762262406)[&amp;nstubs.branch=0.0,branchRates=0.7699652166661280,spikes=1.5571599738342066,expected.nstubs.branch=0.2562160062371677]:0.5816435387115018)[&amp;nstubs.branch=0.0,branchRates=1.2719250568388374,spikes=0.7289626370879499,expected.nstubs.branch=0.2480552736812703]:0.4983089322600172,(rhoSample_t34_1[&amp;nstubs.branch=0.0,branchRates=1.1306171278940877,spikes=0.2618135285319478,expected.nstubs.branch=0.0862338201232076]:0.5764075629070092,rhoSample_t41_1[&amp;nstubs.branch=0.0,branchRates=0.9417705661724322,spikes=0.4495539764732673,expected.nstubs.branch=0.0862338201232076]:0.5764075629070092)[&amp;nstubs.branch=1.0,branchRates=0.6258616611492930,spikes=5.3081317071983571,expected.nstubs.branch=0.6884080569425880]:1.6238030417422951)[&amp;nstubs.branch=2.0,branchRates=1.0873892501410580,spikes=2.2092261433702207,expected.nstubs.branch=1.1136287658408495]:2.0065185071374438,rhoSample_t38_1[&amp;nstubs.branch=2.0,branchRates=1.0606012878597695,spikes=2.8397235394453544,expected.nstubs.branch=1.8882706429066451]:4.2067291117867480)[&amp;nstubs.branch=0.0,branchRates=0.8791493791198516,spikes=2.0193397843981233,expected.nstubs.branch=0.4511997636902013]:0.7771350759848552)[&amp;nstubs.branch=0.0,branchRates=1.2904415933772460,spikes=0.7452817980027747,expected.nstubs.branch=0.5502102734123306]:0.9393933913623664,(((rhoSample_t2_1[&amp;nstubs.branch=0.0,branchRates=0.9565072060630867,spikes=0.9408553252670884,expected.nstubs.branch=0.0252997818010501]:0.2954249174255339,rhoSample_t10_1[&amp;nstubs.branch=1.0,branchRates=1.1329625690970946,spikes=1.3505364579954193,expected.nstubs.branch=0.0252997818010501]:0.2954249174255339)[&amp;nstubs.branch=0.0,branchRates=0.9243242780000075,spikes=2.0207845717874977,expected.nstubs.branch=0.2936620804368488]:0.9440226329388079,(rhoSample_t60_1[&amp;nstubs.branch=0.0,branchRates=1.0573489985286981,spikes=0.5551210307251413,expected.nstubs.branch=0.2292395708237209]:1.0141772896804340,(rhoSample_t46_2[&amp;nstubs.branch=0.0,branchRates=0.8227079642040537,spikes=0.0000000000000000,expected.nstubs.branch=0.2070209054427380]:0.9543775703514212,psiSample_t46_1[&amp;nstubs.branch=0.0,branchRates=0.9331774955361476,spikes=0.0000000000000000,expected.nstubs.branch=0.0000000000000000]:0.0000000000000000)[&amp;nstubs.branch=0.0,branchRates=1.3060009917208217,spikes=0.9475409751420819,expected.nstubs.branch=0.0222186653809829]:0.0597997193290132)[&amp;nstubs.branch=0.0,branchRates=1.0986946831348043,spikes=1.2008194715607623,expected.nstubs.branch=0.0897222914141779]:0.2252702606839079)[&amp;nstubs.branch=2.0,branchRates=0.9598260913319132,spikes=3.7036099342839859,expected.nstubs.branch=0.8303065608970777]:1.6612608711842087,((rhoSample_t28_1[&amp;nstubs.branch=0.0,branchRates=0.7452634017185538,spikes=0.8112942675459562,expected.nstubs.branch=0.3461180798052012]:1.3037352409327529,((rhoSample_t61_1[&amp;nstubs.branch=0.0,branchRates=0.8200711580255947,spikes=0.2920985509019241,expected.nstubs.branch=0.0030461328161197]:0.0982336923061228,rhoSample_t37_1[&amp;nstubs.branch=0.0,branchRates=1.2672939359379769,spikes=1.0203258940004751,expected.nstubs.branch=0.0030461328161197]:0.0982336923061228)[&amp;nstubs.branch=1.0,branchRates=0.9728326670958555,spikes=0.9883262584284542,expected.nstubs.branch=0.2197359524475126]:0.8987642762093752,rhoSample_t12_1[&amp;nstubs.branch=0.0,branchRates=0.8457141943132679,spikes=0.5663418251897098,expected.nstubs.branch=0.2227820852636324]:0.9969979685154979)[&amp;nstubs.branch=0.0,branchRates=1.2599042583792690,spikes=1.4972481928586394,expected.nstubs.branch=0.1233359945415686]:0.3067372724172550)[&amp;nstubs.branch=0.0,branchRates=0.9237712450266660,spikes=0.0000000000000000,expected.nstubs.branch=0.0563568000218509]:0.1291318577105398,psiSample_t105_1[&amp;nstubs.branch=0.0,branchRates=1.0755331482584505,spikes=0.0000000000000000,expected.nstubs.branch=0.0000000000000000]:0.0000000000000000)[&amp;nstubs.branch=0.0,branchRates=0.7645768820220159,spikes=0.2867042128720545,expected.nstubs.branch=0.7467935433079246]:1.4678413229052583)[&amp;nstubs.branch=1.0,branchRates=0.7806793043810036,spikes=2.0555375070257851,expected.nstubs.branch=1.7404122568742004]:3.0225491575854191)[&amp;nstubs.branch=0.0,branchRates=0.9963770679283184,spikes=1.4584329554945952,expected.nstubs.branch=0.0251733035359231]:0.0428506639187303)[&amp;nstubs.branch=0.0,branchRates=0.8932593317830654,spikes=0.1244357066398509,expected.nstubs.branch=0.0000000000000000]:0.1189287427131864;" IsLabelledNewick="true" adjustTipHeights="false"/>
+
+	<data id="mockData" spec="beast.base.evolution.alignment.Alignment" dataType="nucleotide">
+		<plate var="s" range="rhoSample_t42_2,psiSample_t42_1,rhoSample_t59_1,rhoSample_t57_1,rhoSample_t24_1,rhoSample_t47_1,rhoSample_t54_1,rhoSample_t45_1,rhoSample_t3_1,rhoSample_t13_1,rhoSample_t23_1,rhoSample_t8_1,rhoSample_t50_1,rhoSample_t35_1,rhoSample_t58_1,rhoSample_t9_1,rhoSample_t26_2,psiSample_t26_1,rhoSample_t49_1,rhoSample_t20_1,rhoSample_t31_1,psiSample_t118_1,psiSample_t115_1,rhoSample_t34_1,rhoSample_t41_1,rhoSample_t38_1,rhoSample_t2_1,rhoSample_t10_1,rhoSample_t60_1,rhoSample_t46_2,psiSample_t46_1,rhoSample_t28_1,rhoSample_t61_1,rhoSample_t37_1,rhoSample_t12_1,psiSample_t105_1">
+			<sequence taxon="$(s)">?</sequence>
+		</plate>
+	</data>
+
+	<!-- Define site model -->
+	<siteModel spec='beast.base.evolution.sitemodel.SiteModel' shape="0.0709335124663914" gammaCategoryCount="4">
+	<!-- <siteModel spec='beast.base.evolution.sitemodel.SiteModel' gammaCategoryCount="1"> -->
+		<substModel id="substModel" spec="HKY" kappa="2.04873046653405">
+			<frequencies spec="Frequencies" frequencies="0.25 0.25 0.25 0.25" />
+		</substModel>
+	</siteModel>
+
+	<!-- Define clock model -->
+    <!-- <branchRateModel id="clockModel" spec="beast.base.evolution.branchratemodel.StrictClockModel" clock.rate="0.00540773625532165" /> -->
+	<!-- <branchRateModel id="clockModel" spec="gammaspike.clockmodel.PunctuatedRelaxedClockModel" clock.rate="0.00540773625532165" spikeMean="0.0182554396147486" rates="@branchRates" spikes="@spikes" nstubsPerBranch="@nstubsPerBranch" tree="@simulatedTree" parseFromTree="true">
+    	<indicator id="useSpikeModel" spec="parameter.BooleanParameter">true</indicator>
+        <relaxed id="useRelaxedClock" spec="parameter.BooleanParameter">true</relaxed>
+	</branchRateModel> -->
+    <branchRateModel id="clockModel" spec="multitypespike.clockmodel.PunctuatedClockModel" spikeMean="0.0182554396147486" clock.rate="0.00540773625532165" spikes="@spikes" rates="@branchRates" tree="@simulatedTree">
+    	<indicator id="useSpikeModel" spec="parameter.BooleanParameter">false</indicator>
+        <relaxed id="useRelaxedClock" spec="parameter.BooleanParameter">true</relaxed>
+	</branchRateModel>
+
+</data>
+
+
+<run id="mcmc" spec="beast.base.inference.MCMC" chainLength="1">
+
+    <state id="state" spec="beast.base.inference.State" storeEvery="10">
+		<parameter id="popMean" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.1</parameter>
+		<tree id="tree" name="stateNode">
+            <taxonset  spec="beast.base.evolution.alignment.TaxonSet">
+				<data idref="simulatedData" name="alignment"/>
+			</taxonset>
+        </tree>
+    </state>
+
+    <distribution id="posterior" spec="beast.base.inference.CompoundDistribution">
+		<prior id="popMean.prior" name="distribution" x="@popMean">
+			<LogNormal meanInRealSpace="true" name="distr" M="0.05" S="0.5"/>
+		</prior>
+    </distribution>
+
+	<operator id="Scale.popmean" spec="kernel.BactrianScaleOperator" parameter="@popMean" upper="10.0" weight="1.0"/>
+
+	<!-- <logger fileName="simulated.log" id="tracelog" logEvery="1" sanitiseHeaders="true" sort="smart">
+		<log idref="popMean"/>
+	</logger> -->
+
+	<logger id="screenlog" spec="Logger" logEvery="1">
+		<log idref="useSpikeModel"/>
+		<log idref="useRelaxedClock"/>
+    </logger>
+
+    <logger id="treelog" spec="Logger" fileName="simulatedSeqs.tree" logEvery="1" mode="tree">
+        <log spec="beast.base.evolution.TreeWithMetaDataLogger" sort="false" tree="@simulatedTree">
+        	<!-- <metadata idref="nstubsPerBranch" /> -->
+        	<metadata idref="spikes" />
+        	<metadata idref="branchRates" />
+        </log>
+    </logger> 
+	
+</run>
+
+
+</beast>

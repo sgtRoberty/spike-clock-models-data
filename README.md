@@ -2,14 +2,32 @@
 
 ## Description
 
-This repository has the following structure:
+This repository contains the empirical datasets, simulation pipelines, scripts, and information on software required to reproduce the analyses in our study. It has the following structure:
 
-`beast2_jar`: contains the BEAST 2 JAR file and `version.xml` used to generate the results of this manuscript. BEAST 2 analysis can be performed using `java -jar MultiTypeSpikeModel.jar -version_file version.xml *.xml`.
+```text
+supplementary_data/
+├── 01_empirical/
+├── 02_simulation/
+│   ├── 01_fossil_sampling_experiment/
+│   └── 02_extant_sampling_experiment/
+├── 03_beast2_jar/
+└── README.md
+```
 
-`empirical`: contains the XML files of the seven clades analyzed. The clock model specified is RLX+S. RLX and STR+S models can be specified by changing the model indicators `useSpikeModel` and `useRelaxedClock` to `false`, respectively.
+`01_empirical` contains the BEAST2 XML configuration files for the seven empirical datasets analyzed in the study. Each XML is configured for the relaxed clock with spikes (RLX+S) model by default. The RLX and STR+S models can be specified by setting the model indicators `useSpikeModel` and `useRelaxedClock` to `false`, respectively. The STR model can be specified by setting both indicators to `false`.
 
-`simulation`: contains the simulated data that can be used to reproduce the simulation study of the manuscript. Here, `scenario1` corresponds to the complete-sequence scenario, `scenario2` the 1\% fossil sequence data scenario, and `scenario3` the extant sample only scenario. Each `scenario` folder contains a `XMLs` folder that contains three XML files for inference, corresponding to RLX, RLX+S, and STR+S models. A `submit_all_runs.sh` script is provided to submit inference jobs via SLURM in batch. To submit all jobs for a scenario (e.g., `scenario1`), simply execute `bash submit_all_runs.sh --dir scenario1`.
+`02_simulation` contains the data and scripts required to reproduce the two simulation experiments:
+- `01_fossil_sampling_experiment` investigates the performance of RLX, STR+S, and RLX+S models under model misspecification and incomplete fossil data,
+- `02_extant_sampling_experiment` investigates the performance of the RLX+S model in the face of incomplete extant sampling under both true and misspecified conditions.
 
-## Code/software
+`03_beast2_jar` contains the exact BEAST2 executable `beast.jar` and `version.xml` used to run all empirical and simulated analyses. To execute BEAST2, run `java -jar beast.jar -version_file version.xml *.xml` from a terminal.
 
-The source code of the Multi-type Spike Model could be found at [https://github.com/EwanCiuffi/MultiTypeSpikeModel](https://github.com/EwanCiuffi/MultiTypeSpikeModel).
+
+## Code Availability
+
+All the clock models applied in this work have been implemented in the BEAST2 package `MultiTypeSpikeModel`, of which the latest version is available from [https://github.com/EwanCiuffi/MultiTypeSpikeModel](https://github.com/EwanCiuffi/MultiTypeSpikeModel).
+The version used to produce the results presented in this paper is commit [2231fc0](https://github.com/EwanCiuffi/MultiTypeSpikeModel/commit/2231fc08347e3f9e6090f7580089ca2a4c2cd2ee).
+
+## AI Use Disclosure
+We declare the use of Google Gemini (4 Hydrogen) for generating and refining R and bash scripts.
+All generated code was reviewed, tested, and verified by the authors.

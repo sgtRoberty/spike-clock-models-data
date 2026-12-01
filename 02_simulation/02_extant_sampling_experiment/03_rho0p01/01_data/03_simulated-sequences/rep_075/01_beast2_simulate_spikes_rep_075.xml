@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><beast beautitemplate='Standard' beautistatus='' namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.evolution.likelihoodbeast.base.evolution.alignment:beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evolution.tree.coalescent:beast.pkgmgmt:beast.base.core:beast.base.inference.util:beast.evolution.nuc:beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood" required="" version="2.7">
+
+	<map name="Beta">beast.base.inference.distribution.Beta</map>
+	<map name="Exponential">beast.base.inference.distribution.Exponential</map>
+	<map name="InverseGamma">beast.base.inference.distribution.InverseGamma</map>
+	<map name="LogNormal">beast.base.inference.distribution.LogNormalDistributionModel</map>
+	<map name="Gamma">beast.base.inference.distribution.Gamma</map>
+	<map name="Uniform">beast.base.inference.distribution.Uniform</map>
+	<map name="prior">beast.base.inference.distribution.Prior</map>
+	<map name="LaplaceDistribution">beast.base.inference.distribution.LaplaceDistribution</map>
+	<map name="OneOnX">beast.base.inference.distribution.OneOnX</map>
+	<map name="Normal">beast.base.inference.distribution.Normal</map>
+	<map name="taxon">beast.base.evolution.alignment.Taxon</map>
+	<map name="taxonset">beast.base.evolution.alignment.TaxonSet</map>
+	<map name="Dirichlet" >beast.base.inference.distribution.Dirichlet</map>
+
+	<parameter id="branchRates" spec="beast.base.inference.parameter.RealParameter" name="stateNode" dimension="59" lower="0">1</parameter>
+	<parameter id="spikes" spec="beast.base.inference.parameter.RealParameter" name="stateNode" dimension="59" lower="0">1</parameter>
+	<parameter id="spikeShape" spec="beast.base.inference.parameter.RealParameter" name="stateNode">3.98642310164236</parameter>
+	<parameter id="origin" spec="parameter.RealParameter" name="stateNode" lower="0">73.2734458623303</parameter>
+	<parameter id="psi" spec="parameter.RealParameter" name="stateNode" lower="0">0</parameter>
+	<parameter id="rho" spec="parameter.RealParameter" name="stateNode" lower="0">0.01</parameter>
+
+	<tree id="simulatedTree" spec='beast.base.evolution.tree.TreeParser' newick="((((rhoSample_t2178_1:46.73341166859115,rhoSample_t9622_1:46.73341166859115):14.21938736520688,rhoSample_t8291_1:60.95279903379803):5.702376799594845,(((rhoSample_t11270_1:48.61239624051024,rhoSample_t7550_1:48.61239624051024):15.32495510207286,(rhoSample_t8811_1:54.55167451279158,(((rhoSample_t10716_1:33.67395352877346,rhoSample_t11151_1:33.67395352877346):8.977479651573226,rhoSample_t6289_1:42.65143318034669):6.091110318675867,(rhoSample_t6082_1:47.03920608572119,((rhoSample_t5672_1:15.84321357718477,rhoSample_t2516_1:15.84321357718477):3.721085783503584,rhoSample_t405_1:19.56429936068835):27.47490672503284):1.703337413301362):5.809131013769026):9.385676829791514):0.880989103785204,((rhoSample_t4959_1:27.08705334170032,rhoSample_t4295_1:27.08705334170032):28.56593774764249,rhoSample_t1927_1:55.65299108934281):9.165349357025484):1.836835387024578):5.798225674278825,(((rhoSample_t12050_1:31.90305476776497,(rhoSample_t8623_1:23.17373579000648,((rhoSample_t12730_1:18.07438367037804,rhoSample_t5217_1:18.07438367037804):4.275738537472172,rhoSample_t11217_1:22.35012220785022):0.8236135821562662):8.729318977758489):15.6391975271738,(rhoSample_t7979_1:35.80128466638464,rhoSample_t10885_1:35.80128466638464):11.74096762855413):22.63053644153134,((((rhoSample_t8847_1:17.21183772991522,(rhoSample_t7179_1:16.09151888602297,rhoSample_t10442_1:16.09151888602297):1.120318843892253):39.29382977636327,rhoSample_t11226_1:56.5056675062785):3.944922164487686,rhoSample_t6402_1:60.45058967076618):3.809894118277562,(rhoSample_t180_1:15.49781001983864,rhoSample_t8169_1:15.49781001983864):48.76267376920511):5.912304947426364):2.280612771201589):0.8200443546585916;" IsLabelledNewick="true" adjustTipHeights="false" offset="0"/>
+
+	<parameterization id="parameterization" spec="bdmmprime.parameterization.CanonicalParameterization">
+		<processLength idref="origin"/>
+		<birthRate id="lambda" spec="bdmmprime.parameterization.SkylineVectorParameter" skylineValues="0.318546498912273" processLength="@origin"/>
+		<deathRate id="mu" spec="bdmmprime.parameterization.SkylineVectorParameter" skylineValues="0.246904404984952" processLength="@origin"/>
+		<samplingRate id="psiSP" spec="bdmmprime.parameterization.SkylineVectorParameter" skylineValues="@psi" processLength="@origin"/>
+		<removalProb id="removalProbSP" spec="bdmmprime.parameterization.SkylineVectorParameter" processLength="@origin">
+			<parameter id="r" spec="parameter.RealParameter" estimate="false" lower="0.0" name="skylineValues" upper="1.0">0.0</parameter>
+		</removalProb>
+		<rhoSampling id="rhoSP" spec="bdmmprime.parameterization.TimedParameter" processLength="@origin" values="@rho" times="0" timesAreAges="true"/>
+	</parameterization>
+
+
+	<run spec="beast.base.inference.DirectSimulator" nSamples="1">
+		<distribution id="posterior" spec="beast.base.inference.CompoundDistribution">
+
+			<prior id="BranchRatePrior" name="distribution" x="@branchRates">
+				<LogNormal  name="distr" meanInRealSpace="true" M="1" S="0.389933582372876"/>
+			</prior>
+
+			<prior id="BranchSpikePrior" name="distribution" spec="multitypespike.distribution.BranchSpikePrior" spikes="@spikes" spikeShape="@spikeShape"
+				   tree="@simulatedTree" parameterization="@parameterization">
+			</prior>
+
+		</distribution>
+
+
+		<logger id="screenlog" spec="Logger" logEvery="1">
+			<log idref="spikes"/>
+		</logger>
+
+		<logger fileName="simulated_spikes_branch_rates_rep_075.log" id="tracelog" logEvery="1" sanitiseHeaders="true" sort="smart">
+			<log idref="branchRates"/>
+			<log idref="spikes"/>
+		</logger>
+
+		<logger id="treelog" spec="Logger" fileName="simulated_spikes_branch_rates_on_true_tree_rep_075.tre" logEvery="1" mode="tree">
+			<log spec="beast.base.evolution.TreeWithMetaDataLogger" tree="@simulatedTree">
+				<metadata idref="branchRates"/>
+				<metadata idref="spikes"/>
+			</log>
+		</logger>
+
+	</run>
+
+</beast>

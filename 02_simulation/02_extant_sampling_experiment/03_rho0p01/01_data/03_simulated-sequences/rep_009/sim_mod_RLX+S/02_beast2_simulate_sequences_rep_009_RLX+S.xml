@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><beast beautitemplate='Standard' beautistatus='' namespace="beast.core:beast.evolution.alignment:beast.evolution.tree.coalescent:beast.core.util:beast.evolution.nuc:beast.evolution.operators:beast.evolution.sitemodel:beast.evolution.substitutionmodel:beast.evolution.likelihoodbeast.base.evolution.alignment:beast.pkgmgmt:beast.base.core:beast.base.inference:beast.base.evolution.tree.coalescent:beast.pkgmgmt:beast.base.core:beast.base.inference.util:beast.evolution.nuc:beast.base.evolution.operator:beast.base.inference.operator:beast.base.evolution.sitemodel:beast.base.evolution.substitutionmodel:beast.base.evolution.likelihood" required="" version="2.7">
+
+
+<map name="Beta">beast.base.inference.distribution.Beta</map>
+<map name="Exponential">beast.base.inference.distribution.Exponential</map>
+<map name="InverseGamma">beast.base.inference.distribution.InverseGamma</map>
+<map name="LogNormal">beast.base.inference.distribution.LogNormalDistributionModel</map>
+<map name="Gamma">beast.base.inference.distribution.Gamma</map>
+<map name="Uniform">beast.base.inference.distribution.Uniform</map>
+<map name="prior">beast.base.inference.distribution.Prior</map>
+<map name="LaplaceDistribution">beast.base.inference.distribution.LaplaceDistribution</map>
+<map name="OneOnX">beast.base.inference.distribution.OneOnX</map>
+<map name="Normal">beast.base.inference.distribution.Normal</map>
+<map name="taxon">beast.base.evolution.alignment.Taxon</map>
+<map name="taxonset">beast.base.evolution.alignment.TaxonSet</map>
+<map name="Dirichlet" >beast.base.inference.distribution.Dirichlet</map>
+
+
+<parameter id="branchRates" spec="beast.base.inference.parameter.RealParameter">0.988829982280857 0.800427337875304 1.10099623051522 1.06169924289899 1.45427650327913 1.19957286427556 0.839932224602325 1.1378853517546 1.41099849292304 1.18047185503668 0.88370154078117 0.933491969098423 0.926638830083669 0.79271570562162 1.14633757095981 1.44476205817 1.05316777512839 0.949032932318452 0.940998724475201 0.997559842943881 1.14155241308871 1.03934950097843 1.15575794994238 0.753729304657461 0.779683613283088 0.99140896998253 1.12749443083186 0.769121434616414 0.762948527429876 0.848842366761817 0.906316157907435 0.886282638701878 1.04688887358079 1.17713358889432 0.79231670278924 1.38525328653064 0.822307441423199 1.40360510190607 0.985162086398931 1.14055892353579 0.984173099244697 1.35185671447 0.793883308644889 0.950973454142767 0.684120223173638 1.20490236189575 1.31932489863357 1.01459442529712 0.842776581360074 0.813130003859426 0.947148107552961 0.707058399088804 1.21846996136619 0.885008295583117 1.07222568963061 0.988910023173466 1.26469333226748 0.752911496197694 0.955579011517102</parameter>
+<parameter id="spikes" spec="beast.base.inference.parameter.RealParameter">40.9900869796577 14.642167915555 19.3185483047097 21.9728648593163 63.3979395215323 40.9811192823706 35.4386895849324 1.51742864636754 56.7342272304191 27.6937650376727 47.9930447736558 29.5641354729226 39.9869396309462 27.3355634520463 23.0124268481713 36.7673389783659 25.4128180974173 24.2539155107458 19.8038638281227 23.436005814284 44.3352149150337 60.5265015702859 12.6673668996493 27.7192070861967 15.2359254693116 57.2390731125512 20.2764960090194 40.4103782946699 21.9129692497126 52.0062841063136 49.6295539079237 27.5863938720394 5.42033747018453 8.91538062938001 32.9119558037633 15.2775315210909 5.78668132319395 18.3216812749343 10.2514632637015 4.75406551835334 10.0424950129261 0.116490750766026 22.5323752892228 12.414540653733 4.95550232555014 5.49846067496663 38.7164650319743 1.8976240746308 26.7532770182028 0.055393776093276 13.8415660303753 6.9420720866998 3.82145893638366 5.57525613989391 24.3052746104114 1.56807757785981 11.1830899809604 34.1791614382008 0</parameter>
+
+
+<data id="simulatedData" spec='beastfx.app.seqgen.SimulatedAlignment' sequencelength="2500" outputFileName="simulated_sequences_rep_009_RLX+S.xml" dataType="nucleotide">
+
+	<!-- Parse simulated tree -->
+	<tree id="simulatedTree" spec='beast.base.evolution.tree.TreeParser' newick="((((rhoSample_t9173_1:40.07754496414761,rhoSample_t7129_1:40.07754496414761):49.51973918952307,((((rhoSample_t3909_1:5.199966914376826,rhoSample_t15271_1:5.199966914376826):24.84300252627184,(rhoSample_t2214_1:20.59975079846417,rhoSample_t5131_1:20.59975079846417):9.443218642184496):6.237171405001337,rhoSample_t17523_1:36.28014084565):33.37194986888625,((rhoSample_t18651_1:33.63257325038181,(rhoSample_t10169_1:19.05784471394171,rhoSample_t10899_1:19.05784471394171):14.57472853644011):5.32905765300508,rhoSample_t14070_1:38.96163090338689):30.69045981114937):19.94519343913441):8.975778031587623,((rhoSample_t10077_1:51.06596167072058,rhoSample_t12597_1:51.06596167072058):6.92015751714024,(((rhoSample_t22686_1:18.01615991849817,rhoSample_t18764_1:18.01615991849817):0.3927586556165856,rhoSample_t1045_1:18.40891857411475):31.89685660804973,(rhoSample_t5501_1:46.39108230031592,(rhoSample_t311_1:36.38362996818127,rhoSample_t17600_1:36.38362996818127):10.00745233213465):3.914692881848573):7.680344005696327):40.58694299739748):10.07568030913421,((((rhoSample_t22245_1:27.8644731712735,rhoSample_t75_1:27.8644731712735):30.30571946030386,rhoSample_t11324_1:58.17019263157736):0.3096393147825367,((rhoSample_t4513_1:31.86156528642897,rhoSample_t16275_1:31.86156528642897):24.21724507925476,(rhoSample_t19874_1:37.82324865046397,(rhoSample_t18267_1:32.70332618905876,(rhoSample_t302_1:31.47983811386497,(rhoSample_t6398_1:17.70889465637135,rhoSample_t20363_1:17.70889465637135):13.77094345749362):1.223488075193796):5.11992246140521):18.25556171521975):2.401021580676172):16.96408878735292,rhoSample_t15594_1:75.44392073371282):33.20482176067969):6.329053426455957;" IsLabelledNewick="true" adjustTipHeights="false"/>
+
+	<data id="mockData" spec="beast.base.evolution.alignment.Alignment" dataType="nucleotide">
+		<plate var="s" range="rhoSample_t9173_1,rhoSample_t7129_1,rhoSample_t3909_1,rhoSample_t15271_1,rhoSample_t2214_1,rhoSample_t5131_1,rhoSample_t17523_1,rhoSample_t18651_1,rhoSample_t10169_1,rhoSample_t10899_1,rhoSample_t14070_1,rhoSample_t10077_1,rhoSample_t12597_1,rhoSample_t22686_1,rhoSample_t18764_1,rhoSample_t1045_1,rhoSample_t5501_1,rhoSample_t311_1,rhoSample_t17600_1,rhoSample_t22245_1,rhoSample_t75_1,rhoSample_t11324_1,rhoSample_t4513_1,rhoSample_t16275_1,rhoSample_t19874_1,rhoSample_t18267_1,rhoSample_t302_1,rhoSample_t6398_1,rhoSample_t20363_1,rhoSample_t15594_1">
+			<sequence taxon="$(s)">?</sequence>
+		</plate>
+	</data>
+
+	<!-- Define site model -->
+	<siteModel spec='beast.base.evolution.sitemodel.SiteModel' shape="0.0556309439461759" gammaCategoryCount="4">
+	<!-- <siteModel spec='beast.base.evolution.sitemodel.SiteModel' gammaCategoryCount="1"> -->
+		<substModel id="substModel" spec="HKY" kappa="2.20600145714643">
+			<frequencies spec="Frequencies" frequencies="0.25 0.25 0.25 0.25" />
+		</substModel>
+	</siteModel>
+
+	<!-- Define clock model -->
+    <!-- <branchRateModel id="clockModel" spec="beast.base.evolution.branchratemodel.StrictClockModel" clock.rate="0.0119159781029892" /> -->
+    <branchRateModel id="clockModel" spec="multitypespike.clockmodel.PunctuatedClockModel" spikeMean="0.0595798905149462" clock.rate="0.0119159781029892" spikes="@spikes" rates="@branchRates" tree="@simulatedTree">
+    	<indicator id="useSpikeModel" spec="parameter.BooleanParameter">true</indicator>
+        <relaxed id="useRelaxedClock" spec="parameter.BooleanParameter">true</relaxed>
+	</branchRateModel>
+
+</data>
+
+
+<run id="mcmc" spec="beast.base.inference.MCMC" chainLength="1">
+
+    <state id="state" spec="beast.base.inference.State">
+		<parameter id="popMean" spec="parameter.RealParameter" lower="0.0" name="stateNode">0.1</parameter>
+		<tree id="tree" name="stateNode">
+            <taxonset  spec="beast.base.evolution.alignment.TaxonSet">
+				<data idref="simulatedData" name="alignment"/>
+			</taxonset>
+        </tree>
+    </state>
+
+    <distribution id="posterior" spec="beast.base.inference.CompoundDistribution">
+		<prior id="popMean.prior" name="distribution" x="@popMean">
+			<LogNormal meanInRealSpace="true" name="distr" M="0.05" S="0.5"/>
+		</prior>
+    </distribution>
+
+	<operator id="Scale.popmean" spec="kernel.BactrianScaleOperator" parameter="@popMean" upper="10.0" weight="1.0"/>
+
+	<logger fileName="simulated_sequences_rep_009_RLX+S.log" id="tracelog" logEvery="1" sanitiseHeaders="true" sort="smart">
+		<log id="saltativeProportion" spec="multitypespike.logger.SaltativeProportionLogger" clock="@clockModel" tree="@simulatedTree"/>
+	</logger>
+
+	<logger id="screenlog" spec="Logger" logEvery="1">
+		<log idref="useSpikeModel"/>
+		<log idref="useRelaxedClock"/>
+		<log idref="saltativeProportion"/>
+    </logger>
+
+    <!-- <logger id="treelog" spec="Logger" fileName="simulated_sequences_true_tree_rep_009_RLX+S.tree" logEvery="1" mode="tree">
+        <log spec="beast.base.evolution.TreeWithMetaDataLogger" sort="false" tree="@simulatedTree">
+        	<metadata idref="spikes" />
+        	<metadata idref="branchRates" />
+        </log>
+    </logger>  -->
+	
+</run>
+
+
+</beast>

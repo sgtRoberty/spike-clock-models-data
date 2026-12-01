@@ -1,0 +1,91 @@
+<beast version="2.0" namespace="beast.base.inference.parameter:beast.base.inference.distribution:beast.base.inference:remaster">
+
+    <param id="lambda" spec="feast.parameter.RandomRealParameter" value="0.1" lower="0.1">
+        <distr spec="Uniform" lower="0.1" upper="1"/>
+    </param>
+    <param id="turnover" spec="feast.parameter.RandomRealParameter" value="0.5" lower="0">
+        <distr spec="Uniform" lower="0" upper="0.9"/>
+    </param>
+    <param id="psi" spec="feast.parameter.RandomRealParameter" value="0.1" lower="0.0">
+        <distr spec="Uniform" lower="0.1" upper="0.3"/>
+    </param>
+    <param id="rhoSampling" spec="RealParameter" value="1">
+    </param>
+
+    <param id="clockMean" spec="feast.parameter.RandomRealParameter" value="0.01" lower="0.0">
+        <distr spec="Exponential" mean="0.01"/>
+    </param>
+    <param id="clockSD" spec="feast.parameter.RandomRealParameter" value="1" lower="0">
+        <distr spec="Gamma" alpha="5" beta="0.05"/>
+    </param>
+
+    <param id="spikeMean" spec="feast.parameter.RandomRealParameter" value="0.05" lower="0">
+        <distr spec="Exponential" mean="0.05"/>
+    </param>
+    <param id="spikeShape" spec="feast.parameter.RandomRealParameter" value="1" lower="0.2">
+        <distr spec="LogNormalDistributionModel" meanInRealSpace="true" M="2" S="0.5"/>
+    </param>
+
+    <param id="gammaShape" spec="feast.parameter.RandomRealParameter" value="1" lower="0">
+        <distr spec="Exponential" mean="1"/>
+    </param>
+    <param id="kappa" spec="feast.parameter.RandomRealParameter" value="1" lower="0">
+        <distr spec="Exponential" mean="5"/>
+    </param>
+
+
+
+    <param id="netDiv" spec="feast.expressions.ExpCalculator" value="lambda - mu">
+        <arg idref="lambda"/>
+        <arg idref="mu"/>
+    </param>
+    <param id="samplingProportion" spec="feast.expressions.ExpCalculator" value="psi/(psi+mu)">
+        <arg idref="psi"/>
+        <arg idref="mu"/>
+    </param>
+    <param id="mu" spec="feast.expressions.ExpCalculator" value="lambda * turnover">
+        <arg idref="lambda"/>
+        <arg idref="turnover"/>
+    </param>
+
+
+    <run spec="Simulator" nSims="$(nSims)">
+
+        <!-- Dummy simulation -->
+        <simulate id="trajectory" spec="StochasticTrajectory" maxTime="10">
+            <population id="X" spec="RealParameter" value="1"/>
+            <reaction spec="Reaction" rate="1.2"> X -> 2X </reaction>
+            <reaction spec="Reaction" rate="1"> X -> 0 </reaction>
+        </simulate>
+
+        <logger spec="Logger">
+            <log idref="lambda"/>
+            <log idref="mu"/>
+            <log idref="psi"/>
+            <log idref="netDiv"/>
+            <log idref="turnover"/>
+            <log idref="samplingProportion"/>
+            <log idref="rhoSampling"/>
+        </logger>
+
+        <logger spec="Logger" fileName="true_parameters.log" logEvery="1" sort="smart">
+            <log idref="lambda"/>
+            <log idref="mu"/>
+            <log idref="psi"/>
+            <log idref="rhoSampling"/>
+
+            <log idref="netDiv"/>
+            <log idref="turnover"/>
+            <log idref="samplingProportion"/>
+
+            <log idref="clockMean"/>
+            <log idref="clockSD"/>
+            <log idref="spikeMean"/>
+            <log idref="spikeShape"/>
+
+            <log idref="gammaShape"/>
+            <log idref="kappa"/>
+        </logger>
+
+    </run>
+</beast>

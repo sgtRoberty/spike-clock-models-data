@@ -29,5 +29,6 @@ All the clock models applied in this work have been implemented in the BEAST2 pa
 The version used to produce the results presented in this paper is commit [2231fc0](https://github.com/EwanCiuffi/MultiTypeSpikeModel/commit/2231fc08347e3f9e6090f7580089ca2a4c2cd2ee).
 
 ## AI Use Disclosure
-We declare the use of Google Gemini (4 Hydrogen) for generating and refining R and bash scripts.
+We declare the use of Google Gemini 4 Hydrogen for generating and refining R and bash scripts.
 All generated code was reviewed, tested, and verified by the authors.
+We also declare the use of Claude Opus 5.5 for reviewing README files and organizing the repository.
